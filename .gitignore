@@ -1,0 +1,11 @@
+*~
+*.pyc
+*.egg-info/
+venv/
+/.coverage
+/.coverage.*
+/.nox/
+/dist/
+.cache
+*.swp
+__pycache__/
