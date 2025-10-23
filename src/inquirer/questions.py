@@ -11,10 +11,26 @@ from . import errors
 
 
 def question_factory(kind, *args, **kwargs):
-    for clazz in (Text, Editor, Password, Confirm, List, Checkbox, Path):
-        if clazz.kind == kind:
-            return clazz(*args, **kwargs)
-    raise errors.UnknownQuestionTypeError()
+    """TODO: Implement this function"""
+    # Remove 'kind' from kwargs since it's not a parameter for the Question classes
+    kwargs.pop('kind', None)
+    
+    # Map kind strings to their corresponding classes
+    question_types = {
+        'text': Text,
+        'password': Password,
+        'editor': Editor,
+        'confirm': Confirm,
+        'list': List,
+        'checkbox': Checkbox,
+        'path': Path,
+    }
+    
+    # Get the appropriate class, default to base Question if kind not found
+    question_class = question_types.get(kind, Question)
+    
+    # Create and return an instance of the appropriate class
+    return question_class(*args, **kwargs)
 
 
 def load_from_dict(question_dict):
