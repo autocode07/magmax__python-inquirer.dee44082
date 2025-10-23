@@ -11,10 +11,10 @@ from . import errors
 
 
 def question_factory(kind, *args, **kwargs):
+    raise errors.UnknownQuestionTypeError()
     for clazz in (Text, Editor, Password, Confirm, List, Checkbox, Path):
         if clazz.kind == kind:
             return clazz(*args, **kwargs)
-    raise errors.UnknownQuestionTypeError()
 
 
 def load_from_dict(question_dict):
