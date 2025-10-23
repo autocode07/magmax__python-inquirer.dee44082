@@ -208,19 +208,6 @@ class Path(Text):
 
     kind = "path"
 
-    def __init__(self, name, default=None, path_type="any", exists=None, normalize_to_absolute_path=False, **kwargs):
-        super().__init__(name, default=default, **kwargs)
-
-        self._path_type = path_type
-        self._exists = exists
-        self._normalize_to_absolute_path = normalize_to_absolute_path
-
-        if default is not None:
-            try:
-                self.validate(default)
-            except errors.ValidationError:
-                raise ValueError("Default value '{}' is not valid based on " "your Path's criteria".format(default))
-
     def validate(self, current):
         super().validate(current)
 
